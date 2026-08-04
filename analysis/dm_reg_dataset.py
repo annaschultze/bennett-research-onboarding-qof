@@ -52,6 +52,26 @@ dataset.dmres_dat = (
 )
 
 #####################################################
+# Define QOF Rules   
+#####################################################
+
+# DM REGISTER (DM_REG)
+# DM_REG rule 1:
+# Pass to the next rule all patients from the specified population who meet
+# both of the criteria below:  Have a diabetes diagnosis in the patient record
+# up to and including the achievement date. Latest diabetes diagnosis is not
+# followed by a diabetes resolved code.
+dataset.dm_reg_r1 = (dataset.dmres_dat < dataset.dmlat_dat) | (dataset.dmlat_dat.is_not_null() & dataset.dmres_dat.is_null())
+
+# DM_REG rule 2:
+# Reject patients passed to this rule who 
+# are aged under 17 years old on the achievement date. 
+# Select the remaining patients.
+dataset.dm_reg_r2 = dataset.age < 17
+
+dataset.dm_reg = (dataset.dm_reg_r1) & ~(dataset.dm_reg_r2)
+
+#####################################################
 # Define population  
 #####################################################
 
